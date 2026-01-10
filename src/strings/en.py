@@ -36,7 +36,7 @@ class Strings:
     # Options
     BTN_SETTINGS = "Options"
     BTN_BACK = "Back"            
-    SETTINGS_TITLE = "Version 1.0.0"
+    SETTINGS_TITLE = "Version 1.1.0"
     SETTINGS_THEME = "Theme"
     SETTINGS_LANGUAGE = "Language"
     SETTINGS_CHECK_UPDATES_GROUP = "Check yt-dlp updates"
@@ -45,6 +45,13 @@ class Strings:
     SETTINGS_UPDATES_ON = "Enable"
     SETTINGS_UPDATES_OFF = "Disable"
     MSG_ERROR_NO_DATA = "Select folder + paste URL"
+    SETTINGS_COOKIES_GROUP = "Cookies File"
+    BTN_SELECT_COOKIES_FILE = "Select .txt file"
+    BTN_CLEAR_COOKIES_FILE = "Clear Path" 
+    COOKIES_FILE_PLACEHOLDER = "Path to cookies file (Netscape format)"
+    COOKIES_FILE_FILTER = "Cookies Files (*.txt);;All Files (*.*)"
+    SETTINGS_PROXY_GROUP = "Proxy (Socks5/HTTP)"
+    PROXY_INPUT_PLACEHOLDER = "Enter proxy URL (e.g., http://user:pass@ip:port)"
 
     # Yt_dlp check
     LOG_UPDATE_CHECK_START = "Checking yt-dlp version..."

@@ -36,7 +36,7 @@ class Strings:
     # Options
     BTN_SETTINGS = "विकल्प"
     BTN_BACK = "वापस"            
-    SETTINGS_TITLE = "संस्करण 1.0.0"
+    SETTINGS_TITLE = "संस्करण 1.1.0"
     SETTINGS_THEME = "थीम"
     SETTINGS_LANGUAGE = "भाषा"
     SETTINGS_CHECK_UPDATES_GROUP = "yt-dlp अपडेट जांचें"
@@ -64,3 +64,12 @@ class Strings:
     DIALOG_SELECT_FOLDER = "फ़ोल्डर चुनें"
     MSG_ERROR_TITLE = "त्रुटि"
     MSG_HISTORY_START = "डाउनलोड हो रहा है: {}"
+
+    # NEW KEYS (Translate these keys into your language)
+    SETTINGS_COOKIES_GROUP = "Cookies File"
+    BTN_SELECT_COOKIES_FILE = "Select .txt file"
+    BTN_CLEAR_COOKIES_FILE = "Clear Path"
+    COOKIES_FILE_PLACEHOLDER = "Path to cookies file (Netscape format)"
+    COOKIES_FILE_FILTER = "Cookies Files (*.txt);;All Files (*.*)"
+    SETTINGS_PROXY_GROUP = "Proxy (Socks5/HTTP)"
+    PROXY_INPUT_PLACEHOLDER = "Enter proxy URL (e.g., http://user:pass@ip:port)"

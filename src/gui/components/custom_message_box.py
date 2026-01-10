@@ -7,8 +7,8 @@ from PySide6.QtGui import QFont, QIcon, QColor
 class CustomMessageBox(QDialog):
     def __init__(self, parent=None, title="", message="", icon_type="warning"):
         super().__init__(parent)
-        self.setWindowFlags(Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint)
-        self.setAttribute(Qt.WA_TranslucentBackground)
+        self.setWindowFlags(Qt.WindowType.FramelessWindowHint | Qt.WindowType.WindowStaysOnTopHint)
+        self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground)
         self.setFixedSize(380, 200)
 
         self.setStyleSheet(self._get_qss_style(icon_type))
@@ -19,7 +19,7 @@ class CustomMessageBox(QDialog):
 
         # Heading
         self.title_label = QLabel(title)
-        self.title_label.setAlignment(Qt.AlignCenter)
+        self.title_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.title_label.setFont(QFont("Segoe UI Semibold", 14))
         self.main_layout.addWidget(self.title_label)
 
@@ -32,7 +32,7 @@ class CustomMessageBox(QDialog):
         message_hbox.addWidget(self.icon_label)
         
         self.message_label = QLabel(message)
-        self.message_label.setAlignment(Qt.AlignCenter)
+        self.message_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.message_label.setWordWrap(True)
         self.message_label.setFont(QFont("Segoe UI", 10))
         message_hbox.addWidget(self.message_label)
@@ -41,7 +41,7 @@ class CustomMessageBox(QDialog):
 
         # Buttons 
         buttons_hbox = QHBoxLayout()
-        buttons_hbox.setAlignment(Qt.AlignCenter)
+        buttons_hbox.setAlignment(Qt.AlignmentFlag.AlignCenter)
         buttons_hbox.setSpacing(10)
 
         self.ok_button = QPushButton("OK")
@@ -57,20 +57,20 @@ class CustomMessageBox(QDialog):
         if icon_type == "warning":
             self.icon_label.setStyleSheet("background-color: #FFC107; border-radius: 16px;")
             self.icon_label.setText("⚠")
-            self.icon_label.setAlignment(Qt.AlignCenter)
-            self.icon_label.setFont(QFont("Segoe UI", 16, QFont.Bold))
+            self.title_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+            self.icon_label.setFont(QFont("Segoe UI", 16, QFont.Weight.Bold))
             self.icon_label.setStyleSheet(f"{self.icon_label.styleSheet()} color: white;")
         elif icon_type == "critical":
             self.icon_label.setStyleSheet("background-color: #F44336; border-radius: 16px;")
             self.icon_label.setText("✖")
-            self.icon_label.setAlignment(Qt.AlignCenter)
-            self.icon_label.setFont(QFont("Segoe UI", 16, QFont.Bold))
+            self.title_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+            self.icon_label.setFont(QFont("Segoe UI", 16, QFont.Weight.Bold))
             self.icon_label.setStyleSheet(f"{self.icon_label.styleSheet()} color: white;")
         elif icon_type == "information":
             self.icon_label.setStyleSheet("background-color: #2196F3; border-radius: 16px;")
             self.icon_label.setText("ℹ")
-            self.icon_label.setAlignment(Qt.AlignCenter)
-            self.icon_label.setFont(QFont("Segoe UI", 16, QFont.Bold))
+            self.title_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+            self.icon_label.setFont(QFont("Segoe UI", 16, QFont.Weight.Bold))
             self.icon_label.setStyleSheet(f"{self.icon_label.styleSheet()} color: white;")
 
 

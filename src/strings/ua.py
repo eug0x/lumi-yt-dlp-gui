@@ -45,6 +45,13 @@ class Strings:
     SETTINGS_UPDATES_ON = "Увімкнути"
     SETTINGS_UPDATES_OFF = "Вимкнути"
     MSG_ERROR_NO_DATA = "Оберіть папку для збереження + вставте url"
+    SETTINGS_COOKIES_GROUP = "Файл Cookies (для обмеженого контенту)"
+    BTN_SELECT_COOKIES_FILE = "Обрати файл *.txt"
+    BTN_CLEAR_COOKIES_FILE = "Сбросить путь" 
+    COOKIES_FILE_PLACEHOLDER = "Шлях до файлу cookies (Netscape format)"
+    COOKIES_FILE_FILTER = "Файли Cookies (*.txt);;Всі файли (*.*)"
+    SETTINGS_PROXY_GROUP = "Прокси (Socks5/HTTP)"
+    PROXY_INPUT_PLACEHOLDER = "Введіть URL проксі (наприклад, http://user:pass@ip:port)"
 
     # Yt_dlp check
     LOG_UPDATE_CHECK_START = "Провіряю версію yt-dlp..."

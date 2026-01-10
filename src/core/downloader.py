@@ -8,13 +8,19 @@ import shutil
 from src.core.signals import WorkerSignals
 from src.utils.system import find_ffmpeg_path, get_temp_dir, cleanup_temp_dir
 
-def build_command(url, temp_folder, format_type, download_playlist, strings_cls, audio_format="mp3", quality=""):
+def build_command(url, temp_folder, format_type, download_playlist, strings_cls, audio_format="mp3", quality="", cookies_file_path="", proxy_url=""):
     ffmpeg_exe_path = find_ffmpeg_path()
     cmd = ["yt-dlp", url, "-P", temp_folder]
-    
+
     if ffmpeg_exe_path:
-        cmd += ["--ffmpeg-location", os.path.dirname(ffmpeg_exe_path)] 
-    
+        cmd += ["--ffmpeg-location", os.path.dirname(ffmpeg_exe_path)]
+
+    if cookies_file_path and os.path.exists(cookies_file_path):
+        cmd += ["--cookies", cookies_file_path]
+
+    if proxy_url:
+        cmd += ["--proxy", proxy_url]
+
     if not download_playlist:
         cmd.append("--no-playlist")
         
@@ -54,14 +60,14 @@ def parse_progress(line, signals: WorkerSignals, strings_cls):
         signals.progress.emit(int(percent))
         signals.status.emit(strings_cls.STATUS_PLAYLIST_PROGRESS.format(current=current_video, total=total_videos, percent=percent))
 
-def download(url, folder, format_type, download_playlist, signals: WorkerSignals, stop_flag_getter, strings_cls, audio_format="mp3", quality=""):
+def download(url, folder, format_type, download_playlist, signals: WorkerSignals, stop_flag_getter, strings_cls, audio_format="mp3", quality="", cookies_file_path="", proxy_url=""): 
     temp_folder = get_temp_dir()
     download_success = False
-    
+
     try:
-        cmd = build_command(url, temp_folder, format_type, download_playlist, strings_cls, audio_format, quality)
-        signals.log.emit(f"Команда для yt-dlp: {' '.join(cmd)}")
-        
+        cmd = build_command(url, temp_folder, format_type, download_playlist, strings_cls, audio_format, quality, cookies_file_path, proxy_url) 
+        signals.log.emit(f"Command for yt-dlp: {' '.join(cmd)}")
+
         creationflags = subprocess.CREATE_NO_WINDOW if os.name == 'nt' else 0
         process = subprocess.Popen(
             cmd, 
@@ -73,14 +79,20 @@ def download(url, folder, format_type, download_playlist, signals: WorkerSignals
             creationflags=creationflags
         )
 
-        for line in process.stdout:
-            if stop_flag_getter():
-                process.kill()
-                signals.status.emit(strings_cls.STATUS_STOPPED)
-                break
-            
-            signals.log.emit(line.strip())
-            parse_progress(line, signals, strings_cls)
+        if process.stdout is not None: 
+            for line in process.stdout:
+                if stop_flag_getter():
+                    process.kill()
+                    signals.status.emit(strings_cls.STATUS_STOPPED)
+                    break
+                
+                signals.log.emit(line.strip())
+                parse_progress(line, signals, strings_cls)
+        else:
+            signals.log.emit(strings_cls.LOG_CRITICAL_ERROR.format(error="Process failed to start or stdout is unavailable."))
+            signals.finished.emit(False)
+            cleanup_temp_dir(temp_folder)
+            return
             
         process.wait()
         

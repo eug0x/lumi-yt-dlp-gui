@@ -215,35 +215,34 @@ class AppStyle:
         border_color = "#ccc" if is_light else "#555"
         
         bg_color = "rgba(255, 255, 255, 0.95)" if is_light else "rgba(20, 20, 20, 0.85)"
+        input_border = "#bbb" if is_light else "#555"
+        input_hover = "#eee" if is_light else "#444"
         
-        btn_bg = "rgba(230, 230, 230, 0.9)" if is_light else "rgba(40, 40, 40, 0.8)"
-        btn_hover = "rgba(200, 200, 200, 1)" if is_light else "rgba(60, 60, 60, 0.9)"
+        # Стиль QGroupBox удален отсюда (устанавливается в Python в settings_window.py)
         
-        group_bg = "rgba(255, 255, 255, 0.7)" if is_light else "rgba(30, 30, 30, 0.6)"
-
         scrollbar_style = AppStyle.get_scrollbar_style(is_light)
+        # Переиспользование стиля скроллбара для QComboBox QAbstractItemView
         styled_scrollbar = scrollbar_style.replace("QScrollBar:vertical", "QComboBox QAbstractItemView QScrollBar:vertical")
         styled_scrollbar = styled_scrollbar.replace("QScrollBar:horizontal", "QComboBox QAbstractItemView QScrollBar:horizontal")
 
         return f"""
-            QWidget {{ 
+            QWidget#SettingsWindowContainer {{ 
                 color: {text_color};
                 background-color: {bg_color}; 
                 border-radius: 20px; 
             }}
             
             QPushButton {{
-                background-color: {btn_bg};
-                border: 1px solid {border_color};
+                border: 1px solid {input_border};
                 border-radius: 17px;
                 color: {text_color};
                 padding: 5px 10px;
             }}
             QPushButton:hover {{
-                background-color: {btn_hover};
+                background-color: {input_hover};
             }}
             QPushButton:focus {{
-                border: 1px solid {border_color};
+                border: 1px solid {input_border};
                 outline: none;
             }}
 
@@ -251,31 +250,18 @@ class AppStyle:
                 background-color: transparent;
                 color: {text_color};
             }}
-
-            QGroupBox {{
-                background-color: {group_bg};
-                color: {text_color};
-                border: 1px solid {border_color};
-                border-radius: 8px;
-                margin-top: 10px;
-                padding-top: 20px;
-                font-weight: bold;
-                font-size: 13pt;
-            }}
             
             QRadioButton {{
                 background-color: transparent;
-                color: {text_color};
                 spacing: 10px;
                 padding: 5px 0;
             }}
             
             QComboBox {{
-                background-color: {btn_bg};
-                border: 1px solid {border_color};
+                border: 1px solid {input_border};
                 border-radius: 12px;
                 color: {text_color};
-                padding: 5px;
+                padding: 5px 10px 5px 10px; 
             }}
             
             QComboBox::drop-down {{
@@ -284,13 +270,31 @@ class AppStyle:
             }}
             
             QComboBox QAbstractItemView {{
-                background-color: {group_bg}; 
+                /* Фон для выпадающего списка QComboBox */
+                background-color: {'rgba(255, 255, 255, 0.7)' if is_light else 'rgba(30, 30, 30, 0.7)'}; 
                 border: none;
                 border-radius: 8px;
-                selection-background-color: {btn_hover};
+                selection-background-color: {input_hover};
                 selection-color: {text_color};
                 padding: 1px;
             }}
             
+            QLineEdit {{
+                border: 1px solid {input_border};
+                border-radius: 12px;
+                color: {text_color};
+                padding: 5px 10px;
+            }}
+
+            QScrollArea {{
+                background-color: transparent;
+                border: none;
+            }}
+            
+            QScrollArea QWidget {{
+                background-color: transparent;
+            }}
+            
             {styled_scrollbar}
         """
+    

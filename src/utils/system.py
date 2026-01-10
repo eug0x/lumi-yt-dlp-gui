@@ -12,7 +12,7 @@ from shutil import which
 
 def find_ffmpeg_path():
     if getattr(sys, 'frozen', False):
-        base_path = sys._MEIPASS
+        base_path = sys._MEIPASS # type: ignore
     else:
         base_path = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
         

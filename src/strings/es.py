@@ -36,7 +36,7 @@ class Strings:
     # Options
     BTN_SETTINGS = "Opciones"
     BTN_BACK = "Atrás"            
-    SETTINGS_TITLE = "Versión 1.0.0"
+    SETTINGS_TITLE = "Versión 1.1.0"
     SETTINGS_THEME = "Tema"
     SETTINGS_LANGUAGE = "Idioma"
     SETTINGS_CHECK_UPDATES_GROUP = "Comprobar actualizaciones de yt-dlp"
@@ -64,3 +64,12 @@ class Strings:
     DIALOG_SELECT_FOLDER = "Seleccionar carpeta"
     MSG_ERROR_TITLE = "Error"
     MSG_HISTORY_START = "Descargando desde: {}"
+
+    # NEW KEYS (Translate these keys into your language)
+    SETTINGS_COOKIES_GROUP = "Cookies File"
+    BTN_SELECT_COOKIES_FILE = "Select .txt file"
+    BTN_CLEAR_COOKIES_FILE = "Clear Path"
+    COOKIES_FILE_PLACEHOLDER = "Path to cookies file (Netscape format)"
+    COOKIES_FILE_FILTER = "Cookies Files (*.txt);;All Files (*.*)"
+    SETTINGS_PROXY_GROUP = "Proxy (Socks5/HTTP)"
+    PROXY_INPUT_PLACEHOLDER = "Enter proxy URL (e.g., http://user:pass@ip:port)"

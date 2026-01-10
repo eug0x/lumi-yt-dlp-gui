@@ -36,7 +36,7 @@ class Strings:
     # Options
     BTN_SETTINGS = "옵션"
     BTN_BACK = "뒤로"            
-    SETTINGS_TITLE = "버전 1.0.0"
+    SETTINGS_TITLE = "버전 1.1.0"
     SETTINGS_THEME = "테마"
     SETTINGS_LANGUAGE = "언어"
     SETTINGS_CHECK_UPDATES_GROUP = "yt-dlp 업데이트 확인"
@@ -64,3 +64,12 @@ class Strings:
     DIALOG_SELECT_FOLDER = "폴더 선택"
     MSG_ERROR_TITLE = "오류"
     MSG_HISTORY_START = "다운로드 중: {}"
+
+    # NEW KEYS (Translate these keys into your language)
+    SETTINGS_COOKIES_GROUP = "Cookies File"
+    BTN_SELECT_COOKIES_FILE = "Select .txt file"
+    BTN_CLEAR_COOKIES_FILE = "Clear Path"
+    COOKIES_FILE_PLACEHOLDER = "Path to cookies file (Netscape format)"
+    COOKIES_FILE_FILTER = "Cookies Files (*.txt);;All Files (*.*)"
+    SETTINGS_PROXY_GROUP = "Proxy (Socks5/HTTP)"
+    PROXY_INPUT_PLACEHOLDER = "Enter proxy URL (e.g., http://user:pass@ip:port)"

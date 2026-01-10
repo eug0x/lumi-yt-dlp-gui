@@ -74,8 +74,9 @@ def init_main_ui(self, parent_widget):
     self.progress = RoundProgressBar()
     
     self.status_label = QLabel()
-    self.status_label.setFont(QFont("Segoe UI", 11, weight=QFont.Bold))
-    self.status_label.setAlignment(Qt.AlignCenter)
+    self.status_label.setFont(QFont("Segoe UI", 11, weight=QFont.Weight.Bold))
+    
+    self.status_label.setAlignment(Qt.AlignmentFlag.AlignCenter) 
 
     self.control_btn = QPushButton()
     self.clear_btn = QPushButton()
@@ -84,8 +85,8 @@ def init_main_ui(self, parent_widget):
     for btn in (self.control_btn, self.clear_btn, self.settings_btn):
         btn.setMinimumHeight(40)
         btn.setMinimumWidth(90)
-        btn.setFont(QFont("Segoe UI", 11, weight=QFont.DemiBold))
-        btn.setCursor(Qt.PointingHandCursor)
+        btn.setFont(QFont("Segoe UI", 11, weight=QFont.Weight.DemiBold)) 
+        btn.setCursor(Qt.CursorShape.PointingHandCursor)
 
     self.control_btn.clicked.connect(self.toggle_download)
     self.clear_btn.clicked.connect(lambda: self.history.clear())
@@ -101,7 +102,7 @@ def init_main_ui(self, parent_widget):
     self.history.setReadOnly(True)
     self.history.setFont(QFont("Consolas", 10))
     self.history.setMinimumHeight(140)
-    self.history.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
+    self.history.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
 
     main_layout.addWidget(self.url_input)
     main_layout.addLayout(folder_layout)

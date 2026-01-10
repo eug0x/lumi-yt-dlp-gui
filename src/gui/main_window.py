@@ -8,7 +8,9 @@ from PySide6.QtWidgets import (
 )
 from PySide6.QtCore import Qt, QSize
 from PySide6.QtGui import QFont, QIcon
+from typing import List
 
+from src.strings.en import Strings
 from src.core.signals import WorkerSignals
 from src.gui.settings_window import SettingsWindow
 from src.core.downloader import download
@@ -18,9 +20,34 @@ from src.core.config import AppSettings
 from src.utils.url_validator import is_playlist_url, clean_url
 from src.utils.dialog_manager import show_validation_errors, choose_download_folder
 from src.gui.components.main_ui_builder import init_main_ui, apply_theme, retranslate_ui
-from src.utils.ffmpeg_check import run_ffmpeg_check_and_log 
+from src.utils.ffmpeg_check import run_ffmpeg_check_and_log
+
+from src.gui.style.widgets import AnimatedBackground, RoundProgressBar, ToggleButton
 
 class YouTubeDownloader(QWidget):
+    
+    app_settings: AppSettings
+    current_strings: Strings
+    light_theme: bool
+    background: AnimatedBackground 
+    main_widget: QWidget
+    stacked_widget: QStackedWidget 
+    
+    url_input: QLineEdit
+    folder_path: QLineEdit
+    choose_folder_btn: QPushButton
+    audio_btn: ToggleButton
+    video_btn: ToggleButton
+    audio_format_buttons: List[QPushButton]
+    quality_box: QComboBox
+    progress: RoundProgressBar
+    status_label: QLabel
+    control_btn: QPushButton
+    clear_btn: QPushButton
+    settings_btn: QPushButton
+    history: QTextEdit
+    main_screen: QWidget
+    settings_screen: SettingsWindow
 
     def __init__(self, app_settings):
         super().__init__()
@@ -32,7 +59,7 @@ class YouTubeDownloader(QWidget):
         self.setWindowTitle("Lumi")
         self.setWindowIcon(QIcon("assets/icons/ico.svg"))
         self.setFixedSize(620, 580)
-        self.setAttribute(Qt.WA_TranslucentBackground)
+        self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground)
 
         from src.gui.style.widgets import AnimatedBackground
         self.background = AnimatedBackground(self, win_w=620, win_h=580)
@@ -77,7 +104,7 @@ class YouTubeDownloader(QWidget):
         self.stacked_widget.setCurrentIndex(0)
 
     def apply_initial_settings(self):
-        self.folder_path.setText(self.app_settings.last_path)
+        self.folder_path.setText(str(self.app_settings.last_path))
         retranslate_ui(self)
         apply_theme(self)
 
@@ -151,6 +178,10 @@ class YouTubeDownloader(QWidget):
         quality = self.quality_box.currentText()
         format_type = "audio" if self.audio_btn.isChecked() else "video"
         folder = self.folder_path.text().strip()
+        
+        cookies_file_path = self.app_settings.cookies_file_path
+    
+        proxy_url = self.app_settings.proxy_url
 
         def stop_flag_getter():
             return self.stop_flag
@@ -161,7 +192,9 @@ class YouTubeDownloader(QWidget):
                 url, folder, format_type, download_playlist, 
                 self.signals, stop_flag_getter, 
                 self.current_strings, 
-                audio_format, quality
+                audio_format, quality,
+                cookies_file_path,
+                proxy_url 
             ),
             daemon=True
         )

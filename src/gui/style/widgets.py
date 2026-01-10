@@ -13,16 +13,16 @@ class RoundProgressBar(QProgressBar):
         self.setTextVisible(True)
         self.setMinimumHeight(24)
         self.setMaximumHeight(24)
-        self.setAlignment(Qt.AlignCenter)
+        self.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
     def paintEvent(self, event):
         painter = QPainter(self)
         rect = self.rect()
         radius = rect.height() / 2
-        painter.setRenderHint(QPainter.Antialiasing)
+        painter.setRenderHint(QPainter.RenderHint.Antialiasing)
         
         painter.setBrush(QBrush(self.palette().color(self.backgroundRole())))
-        painter.setPen(Qt.NoPen)
+        painter.setPen(Qt.PenStyle.NoPen)
         painter.drawRoundedRect(rect, radius, radius)
 
         if self.maximum() - self.minimum() > 0:
@@ -33,7 +33,7 @@ class RoundProgressBar(QProgressBar):
                 painter.drawRoundedRect(fill_rect, radius, radius)
 
         painter.setPen(self.palette().color(self.foregroundRole()))
-        painter.drawText(rect, Qt.AlignCenter, self.text())
+        painter.drawText(rect, Qt.AlignmentFlag.AlignCenter, self.text())
 
 class ToggleButton(QPushButton):
     def __init__(self, text, parent=None):

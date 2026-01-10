@@ -2,8 +2,6 @@
 
 from PySide6.QtWidgets import QMessageBox, QFileDialog
 from PySide6.QtCore import Qt
-import os
-import subprocess
 
 def show_validation_errors(parent_window) -> bool:
     s = parent_window.current_strings
@@ -31,24 +29,12 @@ def choose_download_folder(parent_window):
 
 def show_download_complete_dialog(parent_window, folder_path: str):
     s = parent_window.current_strings
-    
-    msg = QMessageBox(parent_window)
-    msg.setIcon(QMessageBox.Information)
-    msg.setWindowTitle(s.DIALOG_TITLE_COMPLETE)
-    msg.setText(s.DIALOG_MESSAGE_COMPLETE)
-    msg.setStandardButtons(QMessageBox.Close)
-    
-    open_folder_btn = msg.addButton(s.BTN_OPEN_FOLDER, QMessageBox.ActionRole)
-    
-    msg.exec()
 
-    if msg.clickedButton() == open_folder_btn:
-        try:
-            if os.name == 'nt':
-                subprocess.Popen(['explorer', folder_path])
-            elif os.uname().sysname == 'Darwin':
-                subprocess.Popen(['open', folder_path])
-            else:
-                subprocess.Popen(['xdg-open', folder_path])
-        except Exception as e:
-            parent_window.signals.log.emit(f"{s.LOG_ERROR_OPEN_FOLDER}: {e}")
+def choose_cookies_file(parent_window, caption: str, file_filter: str):
+    file_path, _ = QFileDialog.getOpenFileName(
+        parent_window,
+        caption,
+        "",
+        file_filter
+    )
+    return file_path
